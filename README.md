@@ -3,7 +3,7 @@
 **Every conversation worth keeping.** Card photo + voice note in, personalised follow-up out.
 A phone app for event networking (built for GITEX Global 2026) that turns every conversation into a lead you can actually follow up on.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FYOUR-ORG%2Fkeeper&env=OPENAI_API_KEY,APP_PASSCODE&envDescription=Your%20OpenAI%20API%20key%2C%20and%20a%20passcode%20so%20only%20you%20can%20use%20your%20copy&project-name=keeper&repository-name=keeper)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FGoodandfound%2Fkeeper&env=OPENAI_API_KEY,APP_PASSCODE&envDescription=Your%20OpenAI%20API%20key%2C%20and%20a%20passcode%20so%20only%20you%20can%20use%20your%20copy&project-name=keeper&repository-name=keeper)
 
 ## What it does
 
