@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171ba0">
+<title>Keeper by good&amp;found</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Keeper">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&family=Source+Serif+4:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="appname">Keeper</span><span class="by">by <span class="wordmark">good&amp;found<sup>®</sup></span></span></div>
+  <div id="net" class="net" aria-live="polite"></div>
+</header>
+
+<main>
+  <section id="v-capture" class="view" aria-label="Capture">
+    <div class="vhead">
+      <div class="eyebrow" id="hello">Hello!</div>
+      <h1>Who did you <em>just meet?</em></h1>
+      <p class="sub">Card or badge photo, then a 20-second voice note.</p>
+    </div>
+    <div class="lift">
+    <div class="card capture">
+    <div class="shots">
+      <label class="shot" id="shot-front">
+        <input type="file" accept="image/*" capture="environment" id="in-front" class="vh">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Card front</span>
+        <img alt="Card front" hidden>
+      </label>
+      <label class="shot" id="shot-back">
+        <input type="file" accept="image/*" capture="environment" id="in-back" class="vh">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Badge, QR or back <small>optional</small></span>
+        <img alt="Card back" hidden>
+      </label>
+    </div>
+    <div id="attach-banner" class="banner" hidden></div>
+    <div id="qr-info" class="qrinfo" hidden></div>
+    <p class="hint" style="margin-top:0">QR codes on GITEX badges, digital business cards (Blinq, Popl, HiHello) and LinkedIn are read automatically from the photo.</p>
+
+    <button id="rec" class="rec" type="button" aria-pressed="false">
+      <span class="mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span id="rec-label">Tap to record voice note</span>
+    </button>
+    <div id="rec-done" class="recdone" hidden>
+      <audio id="rec-play" controls></audio>
+      <button type="button" id="rec-clear" class="link">Re-record</button>
+    </div>
+
+    <details class="typed">
+      <summary>Or type a note</summary>
+      <label for="note" class="vh">Note</label>
+      <textarea id="note" rows="4" placeholder="Sara, CTO at a Dubai fintech. Said 'our SOC drowns in alerts'. I promised our checklist tonight. She'll intro their CISO. Hot."></textarea>
+    </details>
+
+    <button id="save" class="primary" type="button" disabled>Save and next</button>
+    <p class="hint">In the note, say: who they are · what they need, in their words · what you promised · what they promised · the next step.</p>
+    </div>
+    <div id="queue" class="queue"></div>
+    </div>
+  </section>
+
+  <section id="v-leads" class="view" aria-label="Leads" hidden>
+    <div class="vhead tight">
+      <div class="row between">
+        <div><div class="eyebrow" id="ev-name">GITEX Global 2026</div><h1>Your <em>leads</em></h1></div>
+        <div class="row gap"><button id="import-open" class="ghost" type="button">Import</button><button id="export-open" class="ghost" type="button">Export</button></div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="lift" style="margin-top:14px">
+    <div class="chips" role="group" aria-label="Filter" id="filters">
+      <button data-f="review" aria-pressed="true">To review <b id="c-review"></b></button>
+      <button data-f="due" aria-pressed="false">Follow up today <b id="c-due"></b></button>
+      <button data-f="all" aria-pressed="false">All <b id="c-all"></b></button>
+    </div>
+    <label for="search" class="vh">Search leads</label>
+    <input id="search" type="search" placeholder="Search name or company">
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="empty" hidden></p>
+    </div>
+  </section>
+
+  <section id="v-settings" class="view" aria-label="Settings" hidden>
+    <div class="vhead">
+      <div class="me"><span class="av" id="me-av">?</span><div><h1 id="me-name">You</h1><p class="sub" style="margin-top:2px">Messages are written as you, from these details.</p></div></div>
+    </div>
+    <div class="lift">
+    <div class="card">
+    <form id="settings" class="form" autocomplete="on">
+      <label>Your name<input name="name" autocomplete="name" placeholder="Omar Haddad"></label>
+      <label>Your role<input name="role" autocomplete="organization-title" placeholder="Founder"></label>
+      <label>Your company<input name="company" autocomplete="organization" placeholder="Good&amp;Found"></label>
+      <label>What you do, in one line<input name="oneLiner" placeholder="We help B2B companies in the Gulf grow pipeline"></label>
+      <label>Deck or company profile link<input name="deckUrl" type="url" placeholder="https://…" inputmode="url"></label>
+      <label>Booking link<input name="calendarUrl" type="url" placeholder="https://cal.com/…" inputmode="url"></label>
+      <label>Event<input name="event" placeholder="GITEX Global 2026"></label>
+      <div class="two">
+        <label>You work in<select name="country"><option>UAE</option><option>KSA</option><option>Qatar</option><option>Bahrain</option><option>Kuwait</option><option>Oman</option><option>Other</option></select></label>
+        <label>Write messages in<select name="language"><option value="en">English</option><option value="ar">Arabic</option></select></label>
+      </div>
+      <label>App passcode<input name="passcode" type="password" autocomplete="off" placeholder="Set in your Vercel project"></label>
+      <div class="row gap">
+        <button class="primary" type="submit">Save settings</button>
+        <button id="test" class="ghost" type="button">Test connection</button>
+      </div>
+    </form>
+    </div>
+    <div class="card">
+      <h2>Your data</h2>
+      <p>Leads live only on this phone. Cards, notes and drafts are processed by your own deployment with your own OpenAI key, and nothing is stored on a server. Export regularly so nothing is lost if this browser is cleared.</p>
+      <div class="row gap wrap">
+        <button id="backup" class="ghost" type="button">Download backup</button>
+        <label class="ghost filebtn">Restore backup<input id="restore" type="file" accept="application/json" class="vh"></label>
+        <button id="wipe" class="danger" type="button">Delete all leads</button>
+      </div>
+    </div>
+    <p class="credit">Keeper is open source, made by<br><a href="https://goodandfound.com" target="_blank" rel="noopener" class="wordmark">good&amp;found<sup>®</sup></a></p>
+    </div>
+  </section>
+</main>
+
+<div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="d-name"></div>
+
+<div id="export" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="ex-title">
+  <div class="modal-card">
+    <h2 id="ex-title">Export leads</h2>
+    <p>Import the CSV into HubSpot, Salesforce, Zoho or Pipedrive. Standard columns (first name, last name, email, phone, job title, company) map automatically.</p>
+    <button class="primary" id="ex-csv" type="button">Download CSV for your CRM</button>
+    <button class="ghost" id="ex-vcf" type="button">Save all as phone contacts (.vcf)</button>
+    <button class="link" id="ex-close" type="button">Close</button>
+  </div>
+</div>
+
+<div id="import" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="im-title">
+  <div class="modal-card">
+    <h2 id="im-title">Import from the GITEX app</h2>
+    <div id="im-step1">
+      <p>Scanned badges in the official GITEX app, or have a list from another event app, a CRM or a spreadsheet? Export it as Excel or CSV, then upload it here. Keeper matches the columns, merges people you already captured, researches each company and drafts follow-ups.</p>
+      <label class="primary filebtn" style="justify-content:center">Choose .xlsx or .csv file<input id="im-file" type="file" accept=".csv,.xlsx,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="vh"></label>
+      <p class="fine">Tip: in the GITEX app, export your scanned contacts or connections and email the file to yourself, then open this screen on your phone.</p>
+    </div>
+    <div id="im-step2" hidden>
+      <p id="im-summary"></p>
+      <div id="im-map" class="map"></div>
+      <label class="promise"><input type="checkbox" id="im-ai" checked><span>Research each company and draft messages now. This uses your OpenAI credits; untick it to do this one lead at a time later.</span></label>
+      <button class="primary" id="im-go" type="button">Import</button>
+    </div>
+    <button class="link" id="im-close" type="button">Cancel</button>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="Main">
+  <button data-v="leads"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Leads<span id="badge" class="badge" hidden></span></button>
+  <button data-v="capture" aria-current="page" aria-label="Capture a conversation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Capture</button>
+  <button data-v="settings"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>You</button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
